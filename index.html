@@ -3,71 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Tasks – notebook to-do demo</title>
+<title>My Tasks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=DM+Sans:wght@400;500;700&family=Kalam:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=DM+Sans:wght@400;500;700&family=Kalam:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#F2F4F7;--line:#D5DAE3;--margin:#C2AE8C;--ink:#1F2733;--muted:#63707F;--accent:#3D5A80;--sage:#9FB4C7;--sel:rgba(61,90,128,.10);--onacc:#fff;--bg1:#DFE5EE;--bg2:#CDD6E3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme="mauve"]{--paper:#F6F3F2;--line:#E1D9D8;--margin:#C9A0A8;--ink:#2F2628;--muted:#75696B;--accent:#8A4F5D;--sage:#A9B7AC;--sel:rgba(138,79,93,.10);--bg1:#EBDFE0;--bg2:#D9D2D6}
+:root[data-theme="classic"]{--paper:#FFFFFF;--line:#E2E2E2;--margin:#111111;--ink:#111111;--muted:#6A6A6A;--accent:#111111;--sage:#8A8A8A;--sel:rgba(0,0,0,.06);--onacc:#fff;--bg1:#EDEDED;--bg2:#D6D6D6}
+:root[data-mode="dark"]{--paper:#1B222D;--line:#2D3745;--margin:#8C7B5C;--ink:#E8EDF3;--muted:#93A0B2;--accent:#8FB0DD;--sage:#5F7893;--sel:rgba(143,176,221,.14);--onacc:#101722;--bg1:#10151D;--bg2:#181F2A}
+:root[data-theme="classic"][data-mode="dark"]{--paper:#111111;--line:#2A2A2A;--margin:#EDEDED;--ink:#F5F5F5;--muted:#9A9A9A;--accent:#F5F5F5;--sage:#777;--sel:rgba(255,255,255,.08);--onacc:#111;--bg1:#000;--bg2:#171717}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%;margin:0}
 *,*::before,*::after{box-sizing:border-box}
-body{background:linear-gradient(135deg,var(--bg1),var(--bg2));font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center}
-.phone{position:relative;width:min(390px,100%);height:min(780px,100%);background:var(--paper);border-radius:30px;box-shadow:0 24px 60px rgba(46,42,59,.22);overflow:hidden;display:flex;flex-direction:column}
+body{background:linear-gradient(135deg,var(--bg1),var(--bg2));font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;transition:background .4s}
+.phone{position:relative;width:min(390px,100%);height:min(780px,100%);background:var(--paper);border-radius:30px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden;display:flex;flex-direction:column;transition:background .4s}
+.phone::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.06;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 @media (max-width:500px){.phone{border-radius:0;height:100%}}
-header{padding:26px 26px 8px}
+header{position:relative;padding:28px 26px 10px}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:46px;margin:0;line-height:1;letter-spacing:-.5px}
 .sub{font-size:13px;color:var(--muted);margin-top:6px}
-main{flex:1;overflow:auto;padding:10px 22px 14px}
-.page{display:none}.page.on{display:block;animation:in .3s}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.sheet{position:relative;padding-left:36px;background:repeating-linear-gradient(transparent 0 43px,var(--line) 43px 44px)}
-.sheet::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:1px;background:var(--margin)}
+.hb{position:absolute;right:20px;top:30px;display:flex;gap:6px}
+.tb{font:inherit;font-size:12px;font-weight:500;border:1.5px solid var(--line);background:transparent;color:var(--accent);border-radius:999px;padding:6px 11px;cursor:pointer}
+main{flex:1;overflow:auto;padding:10px 22px 90px}
+.page{display:none}.page.on{display:block;animation:in .35s cubic-bezier(.2,.8,.2,1)}
+#p-note.on{display:flex;flex-direction:column;min-height:100%}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sheet{flex:1;position:relative;padding-left:44px;min-height:260px;background:repeating-linear-gradient(transparent 0 43px,var(--line) 43px 44px)}
+.sheet::before{content:"";position:absolute;left:34px;top:0;bottom:0;width:1px;background:var(--margin)}
+.sheet::after{content:"";position:absolute;left:-12px;top:0;bottom:0;width:18px;background:radial-gradient(circle at 9px 22px,var(--bg2) 0 6px,transparent 6.5px) 0 0/18px 88px repeat-y}
 .row{height:44px;display:flex;align-items:center;gap:12px}
 .box{width:22px;height:22px;flex:none;border:1.6px solid var(--accent);border-radius:6px;background:transparent;cursor:pointer;padding:0;position:relative;transition:background .25s}
 .box::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid var(--onacc);border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .25s}
 .done .box{background:var(--accent);animation:pop .3s}
 .done .box::after{transform:rotate(45deg) scale(1)}
 @keyframes pop{50%{transform:scale(1.18)}}
-.tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Kalam","Segoe Script",cursive;font-weight:400;font-size:21px;line-height:1.5}
-.tx span{background:linear-gradient(currentColor,currentColor) no-repeat 0 62%/0 1.6px;transition:background-size .55s ease,color .3s}
+.tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Kalam","Segoe Script",cursive;font-size:21px;line-height:1.5}
+.tx span{display:inline-block;line-height:1.3;background:linear-gradient(currentColor,currentColor) no-repeat 0 40%/0 1.6px;transition:background-size .55s ease,color .3s}
 .done .tx span{background-size:100% 1.6px;color:var(--muted)}
-.tm{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.tm{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;white-space:nowrap}
 .tm svg{width:13px;height:13px}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.add{display:flex;gap:8px;margin-top:18px;align-items:center}
-.add input[type=text]{flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 2px;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:0}
-.add input[type=time]{font:inherit;font-size:13px;padding:7px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
-.ib{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--accent);cursor:pointer;display:grid;place-items:center;padding:0}
-.ib svg{width:17px;height:17px}.ib.off{color:var(--muted);opacity:.6}
-.btn{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:10px;padding:9px 16px;background:var(--accent);color:var(--onacc);cursor:pointer}
+.del{background:none;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0 2px;opacity:.45}
+.del:hover,.del:focus-visible{opacity:1;color:var(--accent)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:12px;padding:11px 18px;background:var(--accent);color:var(--onacc);cursor:pointer}
 .btn:active{transform:scale(.96)}
+.ib{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--accent);cursor:pointer;display:grid;place-items:center;padding:0}
+.ib svg{width:18px;height:18px}.ib.off{color:var(--muted);opacity:.5}
 h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:30px;margin:4px 0 10px}
+.mh{display:flex;align-items:center;justify-content:space-between}
+.mh h2{margin:4px 0 10px}
+.mv{font:inherit;font-size:24px;line-height:1;border:0;background:var(--sel);color:var(--accent);width:34px;height:34px;border-radius:10px;cursor:pointer}
 .dow,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
 .dow{font-size:12px;color:var(--muted);margin-bottom:4px}
 .day{aspect-ratio:1;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-weight:500;font-size:14px;cursor:pointer;position:relative;padding:0}
 .day.today{outline:1.5px solid var(--accent);outline-offset:-2px}
 .day.sel{background:var(--accent);color:var(--onacc)}
-.day i{position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--margin)}
+.day i{position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--sage)}
 .day.sel i{background:var(--onacc)}
 .card{display:flex;align-items:center;gap:12px;border-radius:12px;padding:6px 12px;margin-top:8px;background:var(--sel);border-left:3px solid var(--accent)}
-.card:nth-child(3n+2){border-left-color:var(--sage)}.card:nth-child(3n){border-left-color:var(--margin)}
 .empty{color:var(--muted);text-align:center;padding:18px 0;font-size:14px}
 nav{display:flex;padding:6px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:4px;border-top:1px solid var(--line)}
 nav button{flex:1;font:inherit;font-size:12px;font-weight:500;border:0;border-radius:14px;padding:8px 4px;background:transparent;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav svg{width:20px;height:20px}
 nav button.on{background:var(--sel);color:var(--accent)}
-.toast{position:absolute;left:50%;bottom:78px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
+.fab{position:absolute;right:22px;bottom:86px;z-index:6;width:56px;height:56px;border-radius:50%;border:0;background:var(--accent);color:var(--onacc);font-size:30px;line-height:1;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .25s}
+.fab:hover{transform:scale(1.06)}
+.phone.sh-open .fab{transform:rotate(45deg) scale(.9)}
+.scrim{position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .3s}
+.sh2{position:absolute;left:0;right:0;bottom:0;z-index:8;background:var(--paper);border-radius:24px 24px 0 0;padding:12px 22px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+.phone.sh-open .scrim{opacity:1;pointer-events:auto}
+.phone.sh-open .sh2{transform:none}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
+.sh2 h3{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:26px;margin:0 0 10px}
+.sh2 input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 2px;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:0}
+.sr{display:flex;gap:10px;align-items:center;margin-top:16px}
+.sr input[type=time]{font:inherit;font-size:14px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.sr .btn{flex:1}
+.toast{position:absolute;left:50%;bottom:150px;z-index:9;transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.page.on,.done .box{animation:none}.tx span{transition:none}}
-header{position:relative}
-.tb{position:absolute;right:22px;top:30px;font:inherit;font-size:12px;font-weight:500;border:1.5px solid var(--line);background:transparent;color:var(--accent);border-radius:999px;padding:6px 12px;cursor:pointer}
-.del{background:none;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0 2px;opacity:.45;transition:opacity .2s}
-.del:hover,.del:focus-visible{opacity:1;color:var(--accent)}
-.mh{display:flex;align-items:center;justify-content:space-between}
-.mh h2{margin:4px 0 10px}
-.mv{font:inherit;font-size:24px;line-height:1;border:0;background:var(--sel);color:var(--accent);width:34px;height:34px;border-radius:10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -77,35 +91,26 @@ header{position:relative}
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></symbol>
 </svg>
 <div class="phone" id="phone">
-  <header><h1>My Tasks</h1><div class="sub" id="sub">Wednesday, 2 December</div><button class="tb" id="themebtn">Slate blue</button></header>
+  <header><h1>My Tasks</h1><div class="sub" id="sub"></div>
+    <div class="hb"><button class="tb" id="themebtn">Slate blue</button><button class="tb" id="modebtn">Light</button></div></header>
   <main>
-    <section class="page on" id="p-note">
-      <div class="sheet" id="note"></div>
-      <div class="add">
-        <input type="text" id="newtxt" placeholder="Write a new task…" aria-label="New task">
-        <input type="time" id="newtime" value="18:00" aria-label="Reminder time">
-        <button class="ib" id="newbell" aria-label="Toggle reminder"><svg><use href="#i-bell"/></svg></button>
-        <button class="btn" id="addbtn">Add</button>
-      </div>
-    </section>
+    <section class="page on" id="p-note"><div class="sheet" id="note"></div></section>
     <section class="page" id="p-cal">
-      <div class="mh"><button class="mv" id="prevm" aria-label="Previous month">&lsaquo;</button><h2 id="monthtitle">December 2026</h2><button class="mv" id="nextm" aria-label="Next month">&rsaquo;</button></div>
+      <div class="mh"><button class="mv" id="prevm" aria-label="Previous month">&lsaquo;</button><h2 id="monthtitle"></h2><button class="mv" id="nextm" aria-label="Next month">&rsaquo;</button></div>
       <div class="dow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
       <div class="grid" id="grid"></div>
       <h2 id="caltitle" style="font-size:24px;margin-top:16px"></h2>
-      <div class="add">
-        <input type="text" id="caltxt" placeholder="Add a task for this date…" aria-label="New task for the selected date">
-        <input type="time" id="caltime" value="18:00" aria-label="Reminder time">
-        <button class="ib" id="calbell" aria-label="Toggle reminder"><svg><use href="#i-bell"/></svg></button>
-        <button class="btn" id="caladd">Add</button>
-      </div>
+      <div id="callist"></div>
     </section>
-    <section class="page" id="p-rem">
-      <h2>Reminders</h2>
-      <div id="remlist"></div>
-      <p class="empty">This is a demo, so reminders appear here but don’t notify your phone yet.</p>
-    </section>
+    <section class="page" id="p-rem"><h2>Reminders</h2><div id="remlist"></div></section>
   </main>
+  <button class="fab" id="fab" aria-label="Add task">+</button>
+  <div class="scrim" id="scrim"></div>
+  <div class="sh2" id="sh2" role="dialog" aria-label="New task">
+    <div class="grab"></div><h3 id="shtitle">New task</h3>
+    <input type="text" id="newtxt" placeholder="What needs doing?" aria-label="New task">
+    <div class="sr"><input type="time" id="newtime" value="18:00" aria-label="Reminder time"><button class="ib" id="newbell" aria-label="Toggle reminder"><svg><use href="#i-bell"/></svg></button><button class="btn" id="addbtn">Add task</button></div>
+  </div>
   <div class="toast" id="toast"></div>
   <nav>
     <button class="on" data-p="p-note"><svg><use href="#i-note"/></svg>Notebook</button>
@@ -115,111 +120,78 @@ header{position:relative}
 </div>
 <script>
 (function(){
+function $(i){return document.getElementById(i)}
 function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-var NOW=new Date(),TODAY=iso(NOW),sel=TODAY,nid=10,bell=true;
-var VY=NOW.getFullYear(),VM=NOW.getMonth();
+function off(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+var NOW=new Date(),TODAY=iso(NOW),sel=TODAY,nid=10,bell=true,VY=NOW.getFullYear(),VM=NOW.getMonth();
 var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 var DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-var T=[
-{id:1,d:"2026-12-02",x:"Finish Kaggle Python",t:"18:00",r:true,done:false},
-{id:2,d:"2026-12-02",x:"Solve 2 HackerRank problems",t:"19:30",r:true,done:true},
-{id:3,d:"2026-12-02",x:"Edit a reel",t:"21:00",r:false,done:false},
-{id:4,d:"2026-12-04",x:"Design the to-do screen",t:"17:00",r:true,done:false},
-{id:5,d:"2026-12-07",x:"LinkedIn post",t:"10:00",r:true,done:false},
-{id:6,d:"2026-12-12",x:"Weekend game jam",t:"11:00",r:false,done:false}];
-try{var s=JSON.parse(localStorage.getItem("tasks"));if(Array.isArray(s))T=s}catch(e){}
+var T=[{id:1,d:TODAY,x:"Finish Kaggle Python",t:"18:00",r:true,done:false},{id:2,d:TODAY,x:"Solve 2 HackerRank problems",t:"19:30",r:true,done:true},{id:3,d:TODAY,x:"Edit a reel",t:"21:00",r:false,done:false},{id:4,d:off(2),x:"Design the to-do screen",t:"17:00",r:true,done:false},{id:5,d:off(5),x:"LinkedIn post",t:"10:00",r:true,done:false}];
+try{var sv=JSON.parse(localStorage.getItem("tasks"));if(Array.isArray(sv))T=sv}catch(e){}
 nid=T.reduce(function(m,t){return Math.max(m,t.id)},0)+1;
 function save(){try{localStorage.setItem("tasks",JSON.stringify(T))}catch(e){}}
-function $(i){return document.getElementById(i)}
 function key(n){return VY+"-"+String(VM+1).padStart(2,"0")+"-"+String(n).padStart(2,"0")}
-function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function row(t,card){
-  return '<div class="'+(card?"card ":"row ")+(t.done?"done":"")+'" data-id="'+t.id+'">'
-   +'<button class="box" aria-label="Mark done"></button>'
-   +'<div class="tx"><span>'+esc(t.x)+'</span></div>'
-   +(t.r?'<span class="tm"><svg><use href="#i-bell"/></svg>'+t.t+'</span>':"")
-   +'<button class="del" aria-label="Delete task">&times;</button></div>';
-}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function row(t,card){return '<div class="'+(card?"card ":"row ")+(t.done?"done":"")+'" data-id="'+t.id+'"><button class="box" aria-label="Mark done"></button><div class="tx"><span>'+esc(t.x)+'</span></div>'+(t.r?'<span class="tm"><svg><use href="#i-bell"/></svg>'+t.t+'</span>':"")+'<button class="del" aria-label="Delete task">&times;</button></div>'}
 function render(){
-  var a=T.filter(function(t){return t.d===sel});
+  var r=T.filter(function(t){return t.r&&!t.done}).sort(function(a,b){return (a.d+a.t)<(b.d+b.t)?-1:1});
+  $("remlist").innerHTML=r.length?r.map(function(t){var dd=new Date(t.d+"T00:00:00");return '<div class="card"><div class="tx"><span>'+esc(t.x)+'</span></div><span class="tm">'+(t.d===TODAY?"Today":dd.getDate()+" "+MN[dd.getMonth()].slice(0,3))+", "+t.t+'</span></div>'}).join(""):'<p class="empty">No reminders right now.</p>';
   var sd=new Date(sel+"T00:00:00");
   $("sub").textContent=sel===TODAY?DN[sd.getDay()]+", "+sd.getDate()+" "+MN[sd.getMonth()]:"Planning for "+sd.getDate()+" "+MN[sd.getMonth()];
+  $("shtitle").textContent="New task for "+sd.getDate()+" "+MN[sd.getMonth()];
   $("monthtitle").textContent=MN[VM]+" "+VY;
-  $("note").innerHTML=a.map(function(t){return row(t)}).join("")+'<div class="row"></div><div class="row"></div>';
-  var g='',f=new Date(VY,VM,1).getDay();
+  $("note").innerHTML=T.filter(function(t){return t.d===sel}).map(function(t){return row(t)}).join("");
+  var g="",f=new Date(VY,VM,1).getDay();
   for(var b=0;b<f;b++)g+="<span></span>";
-  for(var d=1,dim=new Date(VY,VM+1,0).getDate();d<=dim;d++){
-    var k=key(d),has=T.some(function(t){return t.d===k});
-    g+='<button class="day'+(k===TODAY?" today":"")+(k===sel?" sel":"")+'" data-d="'+k+'">'+d+(has?"<i></i>":"")+'</button>';
-  }
+  for(var d=1,dim=new Date(VY,VM+1,0).getDate();d<=dim;d++){var k=key(d),has=T.some(function(t){return t.d===k});g+='<button class="day'+(k===TODAY?" today":"")+(k===sel?" sel":"")+'" data-d="'+k+'">'+d+(has?"<i></i>":"")+'</button>'}
   $("grid").innerHTML=g;
   var c=T.filter(function(t){return t.d===sel});
-  $("caltxt").placeholder="Add a task for "+sd.getDate()+" "+MN[sd.getMonth()]+"…";
-  $("callist").innerHTML=c.length?c.map(function(t){return row(t,true)}).join(""):'<p class="empty">Nothing planned. Add a task from the Notebook tab.</p>';
-  var r=T.filter(function(t){return t.r&&!t.done});
-  $("remlist").innerHTML=r.length?r.map(function(t){return '<div class="card"><div class="tx"><span>'+esc(t.x)+'</span></div><span class="tm">'+t.t+'</span></div>'}).join(""):'<p class="empty">No reminders right now.</p>';
+  $("caltitle").textContent=(sel===TODAY?"Today, ":"")+sd.getDate()+" "+MN[sd.getMonth()];
+  $("callist").innerHTML=c.length?c.map(function(t){return row(t,true)}).join(""):'<p class="empty">Nothing planned for this day.</p>';
 }
 function toast(m){var e=$("toast");e.textContent=m;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1800)}
+function sheet(open){$("phone").classList.toggle("sh-open",open);if(open)setTimeout(function(){$("newtxt").focus()},300)}
 document.addEventListener("click",function(e){
   var bx=e.target.closest(".box");
-  if(bx){
-    var id=Number(bx.closest("[data-id]").dataset.id);
-    var t=T.filter(function(z){return z.id===id})[0];
-    t.done=!t.done;save();
-    document.querySelectorAll('[data-id="'+id+'"]').forEach(function(n){n.classList.toggle("done",t.done)});
-    setTimeout(render,700);return;
-  }
+  if(bx){var id=Number(bx.closest("[data-id]").dataset.id);var t=T.filter(function(z){return z.id===id})[0];t.done=!t.done;save();document.querySelectorAll('[data-id="'+id+'"]').forEach(function(n){n.classList.toggle("done",t.done)});setTimeout(render,700);return}
   var dl=e.target.closest(".del");
-  if(dl){
-    var did=Number(dl.closest("[data-id]").dataset.id);
-    T=T.filter(function(z){return z.id!==did});
-    save();render();toast("Task deleted");return;
-  }
+  if(dl){var did=Number(dl.closest("[data-id]").dataset.id);T=T.filter(function(z){return z.id!==did});save();render();toast("Task deleted");return}
   var dy=e.target.closest(".day");
   if(dy){sel=dy.dataset.d;render();return}
   var nv=e.target.closest("nav button");
-  if(nv){
-    document.querySelectorAll("nav button,.page").forEach(function(n){n.classList.remove("on")});
-    nv.classList.add("on");$(nv.dataset.p).classList.add("on");
-  }
+  if(nv){document.querySelectorAll("nav button,.page").forEach(function(n){n.classList.remove("on")});nv.classList.add("on");$(nv.dataset.p).classList.add("on")}
 });
-function setBell(){
-  ["newbell","calbell"].forEach(function(i){$(i).classList.toggle("off",!bell)});
-}
-$("newbell").addEventListener("click",function(){bell=!bell;setBell()});
-$("calbell").addEventListener("click",function(){bell=!bell;setBell()});
-function add(txtId,timeId){
-  var v=$(txtId).value.trim();if(!v){$(txtId).focus();return}
-  var tm=$(timeId).value||"18:00";
+$("fab").addEventListener("click",function(){sheet(!$("phone").classList.contains("sh-open"))});
+$("scrim").addEventListener("click",function(){sheet(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")sheet(false)});
+$("newbell").addEventListener("click",function(){bell=!bell;this.classList.toggle("off",!bell)});
+function add(){
+  var v=$("newtxt").value.trim();if(!v){$("newtxt").focus();return}
+  var tm=$("newtime").value||"18:00";
   T.push({id:nid++,d:sel,x:v,t:tm,r:bell,done:false});
-  $(txtId).value="";save();render();
-  toast(bell?"Added. Reminder set for "+tm:"Added to your notebook");
+  $("newtxt").value="";save();sheet(false);render();toast(bell?"Added. Reminder set for "+tm:"Task added");
 }
-$("addbtn").addEventListener("click",function(){add("newtxt","newtime")});
-$("newtxt").addEventListener("keydown",function(e){if(e.key==="Enter")add("newtxt","newtime")});
-$("caladd").addEventListener("click",function(){add("caltxt","caltime")});
-$("caltxt").addEventListener("keydown",function(e){if(e.key==="Enter")add("caltxt","caltime")});
-function setTheme(n){
-  if(n==="slate")document.documentElement.removeAttribute("data-theme");
-  else document.documentElement.setAttribute("data-theme",n);
-  $("themebtn").textContent=n==="slate"?"Slate blue":"Dusty mauve";
-  try{localStorage.setItem("theme",n)}catch(e){}
-}
-var saved="slate";
-try{saved=localStorage.getItem("theme")||"slate"}catch(e){}
-setTheme(saved);
-$("themebtn").addEventListener("click",function(){
-  var cur=document.documentElement.getAttribute("data-theme")==="mauve"?"mauve":"slate";
-  setTheme(cur==="slate"?"mauve":"slate");
-});
-function moveMonth(n){
-  VM+=n;
-  if(VM<0){VM=11;VY--}
-  if(VM>11){VM=0;VY++}
-  render();
-}
+$("addbtn").addEventListener("click",add);
+$("newtxt").addEventListener("keydown",function(e){if(e.key==="Enter")add()});
+function moveMonth(n){VM+=n;if(VM<0){VM=11;VY--}if(VM>11){VM=0;VY++}render()}
 $("prevm").addEventListener("click",function(){moveMonth(-1)});
 $("nextm").addEventListener("click",function(){moveMonth(1)});
+var root=document.documentElement;
+function setTheme(n){
+  if(n==="classic")root.setAttribute("data-theme","classic");else root.removeAttribute("data-theme");
+  $("themebtn").textContent=n==="classic"?"Classic":"Slate blue";
+  try{localStorage.setItem("theme",n)}catch(e){}
+}
+function setMode(m){
+  if(m==="dark")root.setAttribute("data-mode","dark");else root.removeAttribute("data-mode");
+  $("modebtn").textContent=m==="dark"?"Dark":"Light";
+  try{localStorage.setItem("mode",m)}catch(e){}
+}
+var st="slate",sm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+try{st=localStorage.getItem("theme")||st;sm=localStorage.getItem("mode")||sm}catch(e){}
+setTheme(st);setMode(sm);
+$("themebtn").addEventListener("click",function(){setTheme(root.getAttribute("data-theme")==="classic"?"slate":"classic")});
+$("modebtn").addEventListener("click",function(){setMode(root.getAttribute("data-mode")==="dark"?"light":"dark")});
 render();
 })();
 </script>
