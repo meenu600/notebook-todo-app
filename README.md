@@ -21,7 +21,9 @@ Designing before coding, theming with CSS variables, saving data with
 localStorage, and debugging with the browser console.
 
 ## Screenshots
-(add screenshots here)
+![Notebook, classic theme](screenshots/notebook-classic.png)
+![Notebook, dark mode](screenshots/notebook-dark.png)
+![Calendar](screenshots/calendar.png)
 
 ## Roadmap
 - Installable app (PWA)
