@@ -76,9 +76,9 @@ nav button.on{background:var(--sel);color:var(--accent)}
 .fab:hover{transform:scale(1.06)}
 .phone.sh-open .fab{transform:rotate(45deg) scale(.9)}
 .scrim{position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .3s}
-.sh2{position:absolute;left:0;right:0;bottom:0;z-index:8;background:var(--paper);border-radius:24px 24px 0 0;padding:12px 22px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+.sh2{position:absolute;left:0;right:0;bottom:0;z-index:8;background:var(--paper);border-radius:24px 24px 0 0;padding:12px 22px calc(22px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .phone.sh-open .scrim{opacity:1;pointer-events:auto}
-.phone.sh-open .sh2{transform:none}
+.phone.sh-open .sh2{transform:none;box-shadow:0 -12px 40px rgba(0,0,0,.25)}
 .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
 .sh2 h3{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:26px;margin:0 0 10px}
 .sh2 input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 2px;border:0;border-bottom:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:0}
@@ -121,6 +121,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
  .btn{font-size:16px;padding:13px 20px}
  .ib{width:48px;height:48px}
  .toast{font-size:15px;bottom:calc(170px + env(safe-area-inset-bottom,0px))}
+ html,body{background:var(--paper);min-height:100vh}
+ .phone{height:100vh;height:100dvh}
 }
 </style>
 </head>
