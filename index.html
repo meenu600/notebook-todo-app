@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Tasks</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#3D5A80">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Tasks">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=DM+Sans:wght@400;500;700&family=Kalam:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -194,6 +200,13 @@ $("themebtn").addEventListener("click",function(){setTheme(root.getAttribute("da
 $("modebtn").addEventListener("click",function(){setMode(root.getAttribute("data-mode")==="dark"?"light":"dark")});
 render();
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
